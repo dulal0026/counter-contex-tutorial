@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 
 import { CounterProvider } from "@/contex/CounterContex";
 import { ThemeProvider } from "@/contex/ThemeContext";
+import { AuthProvider } from "@/contex/AuthContex";
+
 import Header from "@/components/Header";
 
 import "./globals.css";
@@ -21,7 +23,8 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ThemeProvider>
-          <CounterProvider>
+          <AuthProvider>
+            <CounterProvider>
             <div
               className="min-h-screen
                          bg-gray-50 text-gray-900
@@ -32,6 +35,7 @@ export default function RootLayout({
               {children}
             </div>
           </CounterProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
