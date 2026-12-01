@@ -1,9 +1,11 @@
+
 "use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import ThemeToggle from "@/components/ThemeToogle";
+import ThemeToggle from "@/components/ThemeToogle"
+import CartBadge from "@/components/CartBadge";
 import { useAuth } from "@/contex/AuthContex";
 
 export default function Header() {
@@ -32,12 +34,18 @@ export default function Header() {
         React Context
       </Link>
 
-      <nav className="flex items-center gap-4">
+      <nav className="flex flex-wrap items-center gap-4">
         <Link href="/">Home</Link>
 
-        <Link href="/context-demo">
+        <Link href="/counter">
           Counter
         </Link>
+
+        <Link href="/products">
+          Products
+        </Link>
+
+        <CartBadge />
 
         {!isLoading && (
           <>
