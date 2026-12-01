@@ -2,9 +2,12 @@
 
 import { createContext,
     useContext,
-    useState,
-    ReactNode
+    //useState,
+    ReactNode,
+    useReducer
  } from "react";
+
+ import { counterReducer } from "@/reducers/counterReducer";
 
  interface CounterContexType {
     count: number
@@ -24,19 +27,30 @@ export function CounterProvider({
 }:{
     children: ReactNode
 }) {
-    const [count, setCount] = useState(0)
+    
+   // const [count, setCount] = useState(0)
+
+   const [count, dispatch] = useReducer(
+    counterReducer,
+    0
+   )
 
     const increment = () => {
-        setCount((previous) => previous + 1)
+       // setCount((previous) => previous + 1)
+       dispatch({type: "INCREMENT"})
     }
 
     const decrement = () => {
-        setCount((previous) => previous -1)
+       // setCount((previous) => previous -1)
+
+       dispatch({type: "DECREMENT"})
     }   
 
     const reset = () => {
-        setCount(0)
+        //setCount(0)
+        dispatch({type: "RESET"})
     }
+    
 
     return (
         <CounterContex.Provider
